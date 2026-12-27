@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Iustin Cioban — Graphic designer</title>
+<meta name="description" content="Iustin Cioban, graphic designer: identitate vizuală, merch design, campanii și webdesign.">
+<meta property="og:title" content="Iustin Cioban — Graphic designer">
+<meta property="og:description" content="Identitate vizuală, merch design, campanii și webdesign.">
+<meta property="og:image" content="img/hero-d.webp">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@300..800&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/hero-d.webp" media="(min-width: 761px)">
+<link rel="preload" as="image" href="img/hero-m.webp" media="(max-width: 760px)">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 207.339 202.6">
+    <path d="M105.009 0.00812039C161.647 0.728308 207.339 47.0597 207.339 104.107C207.339 129.394 198.36 152.574 183.43 170.611H130.061C156.358 160.078 174.942 134.272 174.942 104.107C174.942 64.5784 143.033 32.5341 103.67 32.5338C64.3073 32.5338 32.3973 64.5782 32.3973 104.107C32.3976 134.273 50.9819 160.078 77.2799 170.611H23.909C8.97941 152.574 0.000143742 129.394 0 104.107L0.00808633 102.761C0.725281 45.8849 46.8623 0 103.67 0L105.009 0.00812039Z"/>
+    <path d="M61.6094 170.61H93.5989V202.6H61.6094V170.61Z"/>
+  </symbol>
+</svg>
+
+<header class="nav">
+  <a class="logo" href="#" aria-label="Iustin Cioban, început">
+    <svg class="logo-mark"><use href="#mark"/></svg>
+    <span>Iustin Cioban</span>
+  </a>
+  <nav class="links" id="links" aria-label="Meniu">
+    <a href="#proiecte">Proiecte</a>
+    <a href="#servicii">Servicii</a>
+    <a href="#despre">Despre</a>
+  </nav>
+  <div class="actions">
+    <a class="btn btn-light" href="tel:+40743092814">Contact</a>
+    <a class="btn btn-dark" href="mailto:ciobaniustin@gmail.com"><i></i>Scrie-mi</a>
+  </div>
+  <button class="burger" id="burger" aria-label="Deschide meniul" aria-expanded="false" aria-controls="menu">
+    <span></span><span></span>
+  </button>
+  <div class="menu" id="menu" hidden>
+    <a href="#proiecte">Proiecte</a>
+    <a href="#servicii">Servicii</a>
+    <a href="#despre">Despre</a>
+    <a href="tel:+40743092814">0743 092 814</a>
+    <a class="btn btn-dark" href="mailto:ciobaniustin@gmail.com"><i></i>Scrie-mi</a>
+  </div>
+</header>
+
+<section class="hero-wrap">
+  <div class="hero">
+    <picture>
+      <source media="(max-width: 760px)" srcset="img/hero-m.webp" width="1200" height="1782">
+      <img class="hero-img" src="img/hero-d.webp" width="2600" height="1708" alt="Iustin Cioban, din profil, în lumină portocalie">
+    </picture>
+    <div class="hero-bottom">
+      <div class="proof">
+        <div class="avatars" aria-hidden="true">
+          <img src="img/av-pg.webp" width="96" height="96" alt="">
+          <img src="img/av-vmax.webp" width="96" height="96" alt="">
+          <img src="img/av-uef.webp" width="96" height="96" alt="">
+          <img src="img/av-mb.webp" width="96" height="96" alt="">
+        </div>
+        <p><i></i>7 proiecte · Padel Ground, VMAX Karting, UEFANTASTICII</p>
+      </div>
+      <h1 class="name"><span>Iustin</span> <span>Cioban<svg class="name-mark" aria-hidden="true"><use href="#mark"/></svg></span></h1>
+      <p class="tagline">Graphic designer. Fac branduri ușor de recunoscut, de pe ecran până pe tricou.</p>
+    </div>
+  </div>
+  <aside class="whatido" id="servicii" aria-label="Ce fac">
+    <h2>Ce fac</h2>
+    <ol>
+      <li><span>Identitate vizuală</span><span>01</span></li>
+      <li><span>Merch design</span><span>02</span></li>
+      <li><span>Campanii</span><span>03</span></li>
+      <li><span>Webdesign</span><span>04</span></li>
+    </ol>
+  </aside>
+</section>
+
+<script src="app.js"></script>
+</body>
+</html>
