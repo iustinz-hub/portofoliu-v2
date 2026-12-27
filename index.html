@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>offpixel · studio by Iustin Cioban</title>
+<title>offpixel · studio de design fondat de Iustin Cioban</title>
 <meta name="description" content="offpixel, studio by Iustin Cioban: identitate vizuală, merch design, campanii și webdesign.">
 <meta property="og:title" content="offpixel · studio by Iustin Cioban">
 <meta property="og:description" content="Identitate vizuală, merch design, campanii și webdesign.">
-<meta property="og:image" content="img/hero-d.webp">
+<meta property="og:image" content="img/person.webp">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@300..800&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="img/hero-d.webp" media="(min-width: 761px)">
-<link rel="preload" as="image" href="img/hero-m.webp" media="(max-width: 760px)">
-<link rel="stylesheet" href="style.css?v=6db3129d">
+<link rel="preload" as="image" href="img/person.webp">
+<link rel="preload" as="image" href="img/bg.webp">
+<link rel="stylesheet" href="style.css?v=b9c029e9">
 <script>
   // skip the intro for people who ask for less motion
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('no-intro');
@@ -45,18 +45,10 @@
   </symbol>
 </svg>
 
-<!-- intro: the mark draws itself, the wordmark slides out of it, then my name is written -->
+<!-- intro (after nakula): the wordmark rises, orange sweeps up under it, then the hero -->
 <div class="intro" id="intro" aria-hidden="true">
-  <div class="intro-logo">
-    <svg class="i-mark" viewBox="0 0 207.339 202.6">
-      <g class="i-ring"><use href="#ring"/></g>
-      <g class="i-pixel"><use href="#pixel"/></g>
-    </svg>
-    <div class="i-word-clip">
-      <svg class="i-word" viewBox="0 0 816.1 203.001" data-letters></svg>
-    </div>
-  </div>
-  <p class="i-by" data-type>by Iustin Cioban</p>
+  <div class="intro-layer intro-dark"><svg class="intro-word" viewBox="0 0 816.1 203.001" data-letters></svg></div>
+  <div class="intro-layer intro-orange"><svg class="intro-word" viewBox="0 0 816.1 203.001"><use href="#wordmark"/></svg></div>
 </div>
 
 <header class="nav">
@@ -70,11 +62,14 @@
     <a href="#despre">Despre noi</a>
   </nav>
   <div class="actions">
-    <a class="btn btn-light" href="tel:+40743092814">0743 092 814</a>
-    <button class="btn btn-dark copy" type="button" data-email="ciobaniustin@gmail.com" aria-live="polite">
-      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>
-      <span class="copy-label">ciobaniustin@gmail.com</span>
-    </button>
+    <div class="contact-wrap">
+      <button class="btn btn-light" id="contact-btn" type="button" aria-expanded="false" aria-controls="contact-pop">Contact</button>
+      <div class="contact-pop" id="contact-pop" hidden>
+        <a class="cp-row" href="tel:+40743092814"><span class="cp-k">Telefon</span><span class="cp-v">0743 092 814</span><span class="cp-a">Sună</span></a>
+        <button class="cp-row copy" type="button" data-email="ciobaniustin@gmail.com"><span class="cp-k">Email</span><span class="cp-v">ciobaniustin@gmail.com</span><span class="cp-a copy-label">Copiază</span></button>
+      </div>
+    </div>
+    <a class="btn btn-dark" href="mailto:ciobaniustin@gmail.com?subject=Proiect%20nou%20pentru%20offpixel"><i></i>Scrie-mi</a>
   </div>
   <button class="burger" id="burger" aria-label="Deschide meniul" aria-expanded="false" aria-controls="menu">
     <span></span><span></span>
@@ -82,33 +77,29 @@
   <div class="menu" id="menu" hidden>
     <a href="#proiecte">Proiecte</a>
     <a href="#despre">Despre noi</a>
-    <a href="tel:+40743092814">0743 092 814</a>
-    <button class="btn btn-dark copy" type="button" data-email="ciobaniustin@gmail.com" aria-live="polite">
-      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>
-      <span class="copy-label">ciobaniustin@gmail.com</span>
-    </button>
+    <a href="tel:+40743092814">Sună: 0743 092 814</a>
+    <button class="menu-copy copy" type="button" data-email="ciobaniustin@gmail.com"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span class="copy-label">Copiază emailul</span></button>
+    <a class="btn btn-dark" href="mailto:ciobaniustin@gmail.com?subject=Proiect%20nou%20pentru%20offpixel"><i></i>Scrie-mi</a>
   </div>
 </header>
 
 <section class="hero-wrap">
   <div class="hero">
     <div class="photo">
-      <picture>
-        <source media="(max-width: 760px)" srcset="img/hero-m.webp" width="1200" height="1782">
-        <img class="ph ph-base" src="img/hero-d.webp" width="2400" height="1950" alt="Iustin Cioban în studio, în lumină portocalie">
-      </picture>
-      <picture>
-        <source media="(max-width: 760px)" srcset="img/trail-m.webp" width="1200" height="1782">
-        <img class="ph ph-trail" src="img/trail-d.webp" width="2400" height="1950" alt="">
-      </picture>
+      <img class="bg" src="img/bg.webp" width="2560" height="1440" alt="">
+      <div class="figure">
+        <img class="person" src="img/person.webp" width="1197" height="2200" alt="Iustin Cioban, cu brațele încrucișate">
+      </div>
+      <div class="figure figure-trail">
+        <img class="person-trail" src="img/person-trail.webp" width="1915" height="2200" alt="">
+      </div>
     </div>
     <div class="hero-bottom">
       <h1 class="brand">
         <span class="sr">offpixel</span>
         <svg class="brand-word" viewBox="0 0 816.1 203.001" aria-hidden="true" data-letters></svg>
-        <svg class="brand-mark" aria-hidden="true"><use href="#mark"/></svg>
       </h1>
-      <p class="studio">Studio by Iustin Cioban</p>
+      <p class="studio">Studio de design fondat de Iustin Cioban</p>
     </div>
   </div>
   <aside class="projects" id="proiecte" aria-label="Proiecte">
@@ -121,10 +112,11 @@
       <li><a href="https://iustinz-hub.github.io/portofoliu/#bannere-adiacente"><span>Bannere adiacente</span><span>05</span></a></li>
       <li><a href="https://iustinz-hub.github.io/portofoliu/#mihaela-bosinceanu"><span>Mihaela Bosînceanu</span><span>06</span></a></li>
       <li><a href="https://iustinz-hub.github.io/portofoliu/#mobili-design"><span>Mobili Design</span><span>07</span></a></li>
+    
     </ol>
   </aside>
 </section>
 
-<script src="app.js?v=6db3129d"></script>
+<script src="app.js"></script>
 </body>
 </html>
