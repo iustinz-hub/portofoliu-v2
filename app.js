@@ -74,8 +74,10 @@
       setTimeout(start, 300);
       setTimeout(() => intro.classList.add('gone'), 1000);
     };
-    const imgs = [...document.querySelectorAll('.bg')];
-    const ready = Promise.all(imgs.map(img => new Promise(r => (img.complete ? r() : (img.onload = img.onerror = r)))));
+    // the hero photo is a CSS background: wait for that file before the intro lifts
+    const bgEl = document.querySelector('.bg');
+    const url = bgEl && (getComputedStyle(bgEl).backgroundImage.match(/url\(["']?([^"')]+)/) || [])[1];
+    const ready = new Promise(r => { if (!url) return r(); const im = new Image(); im.onload = im.onerror = r; im.src = url; });
     Promise.all([ready, new Promise(r => setTimeout(r, 2550))]).then(finish);
     setTimeout(finish, 4500);
     intro.addEventListener('click', finish);

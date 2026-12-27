@@ -65,7 +65,8 @@ button { font: inherit; color: inherit; }
   display: flex; align-items: center; gap: 28px; padding: 0 calc(var(--pad) + 12px);
 }
 .logo { display: flex; align-items: center; gap: 8px; }
-.logo-mark { width: 30px; height: 30px; fill: var(--accent); display: block; }
+.logo-mark { width: 26px; height: 26px; fill: var(--accent); display: block; }
+.logo-word { height: 21px; width: auto; fill: var(--ink); margin-top: 3px; display: block; }
 .links { display: flex; gap: 28px; font-size: 15px; }
 .links a { color: #3a3833; transition: color .2s; }
 .links a:hover { color: var(--ink); }
@@ -112,7 +113,21 @@ button { font: inherit; color: inherit; }
   min-height: 560px; max-height: 1000px;
 }
 .photo { position: absolute; inset: 0; }
-.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
+.bg { position: absolute; inset: 0; background: #050505 center / cover no-repeat; }
+[data-hero="a"] .bg { background-image: url(img/hero-a-d.webp); }
+[data-hero="b"] .bg { background-image: url(img/hero-b-d.webp); }
+[data-hero="c"] .bg { background-image: url(img/hero-c-d.webp); }
+/* variant switcher, only when the link has ?hero= */
+.hero-pick { display: none; }
+.pick-hero .hero-pick {
+  position: fixed; z-index: 50; left: 50%; bottom: 18px; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 4px; padding: 5px; border-radius: 999px;
+  background: rgba(14,14,13,.92); color: #fff; box-shadow: 0 10px 30px rgba(0,0,0,.25); font-size: 13px;
+}
+.hero-pick span { padding: 0 10px 0 12px; color: rgba(255,255,255,.6); }
+.hero-pick a { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; font-weight: 600; }
+.hero-pick a:hover { background: rgba(255,255,255,.12); }
+[data-hero="a"] .hero-pick a[data-h="a"], [data-hero="b"] .hero-pick a[data-h="b"], [data-hero="c"] .hero-pick a[data-h="c"] { background: var(--accent); }
 .hero::after {
   content: ""; position: absolute; inset: 0; pointer-events: none;
   background: linear-gradient(180deg, rgba(7,7,7,0) 55%, rgba(7,7,7,.65) 100%);
@@ -224,7 +239,10 @@ button { font: inherit; color: inherit; }
   .menu .btn { margin-top: 16px; justify-content: center; padding: 15px; font-size: 16px; }
 
   .hero { border-radius: 18px; min-height: 520px; }
-  .bg { object-position: 62% 50%; }
+  [data-hero="a"] .bg { background-image: url(img/hero-a-m.webp); }
+  [data-hero="b"] .bg { background-image: url(img/hero-b-m.webp); }
+  [data-hero="c"] .bg { background-image: url(img/hero-c-m.webp); }
+  .bg { background-position: 50% 30%; }
   .nametag { right: auto; left: 20px; bottom: auto; top: 20px; }
   .about { height: 170vh; }
   .about-inner { grid-template-columns: 1fr; padding: 0 24px; }
