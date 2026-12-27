@@ -7,16 +7,16 @@
 <meta name="description" content="offpixel, studio by Iustin Cioban: identitate vizuală, merch design, campanii și webdesign.">
 <meta property="og:title" content="offpixel · studio by Iustin Cioban">
 <meta property="og:description" content="Identitate vizuală, merch design, campanii și webdesign.">
-<meta property="og:image" content="img/person.webp">
+<meta property="og:image" content="img/hero-d.webp">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@300..800&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="img/person.webp">
-<link rel="preload" as="image" href="img/bg.webp">
-<link rel="stylesheet" href="style.css?v=2a2d1854">
+<link rel="preload" as="image" href="img/hero-d.webp" media="(min-width: 761px)">
+<link rel="preload" as="image" href="img/hero-m.webp" media="(max-width: 760px)">
+<link rel="stylesheet" href="style.css?v=1b080c8e">
 <script>
   // skip the intro for people who ask for less motion
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('no-intro');
@@ -54,7 +54,6 @@
 <header class="nav">
   <a class="logo" href="#" aria-label="offpixel, început">
     <svg class="logo-mark"><use href="#mark"/></svg>
-    <svg class="logo-word" viewBox="0 0 816.1 203.001"><use href="#wordmark"/></svg>
   </a>
   <nav class="links" aria-label="Meniu">
     <a href="#proiecte">Proiecte</a>
@@ -85,15 +84,12 @@
 <section class="hero-wrap">
   <div class="hero">
     <div class="photo">
-      <img class="bg" src="img/bg.webp" width="2560" height="1440" alt="">
-      <div class="figure">
-        <img class="person" src="img/person.webp" width="996" height="2200" alt="Iustin Cioban, din profil">
-      </div>
-      <div class="figure figure-trail">
-        <img class="person-trail" src="img/person-trail.webp" width="1892" height="2200" alt="">
-      </div>
+      <picture>
+        <source media="(max-width: 760px)" srcset="img/hero-m.webp" width="1400" height="2075">
+        <img class="bg" src="img/hero-d.webp" width="2800" height="1337" alt="Iustin Cioban, din profil">
+      </picture>
     </div>
-    <p class="nametag"><i></i><span><b>Iustin Cioban</b>Fondator &amp; graphic designer</span></p>
+    <p class="nametag"><i></i>Iustin Cioban</p>
     <div class="hero-bottom">
       <h1 class="brand">
         <span class="sr">offpixel</span>
@@ -102,16 +98,16 @@
       <p class="studio">Identitate vizuală, merch design, campanii și webdesign.</p>
     </div>
   </div>
-  <aside class="projects" id="proiecte" aria-label="Proiecte">
+  <aside class="projects" aria-label="Proiecte">
     <h2>Proiecte</h2>
     <ol>
-      <li><a href="https://iustinz-hub.github.io/portofoliu/#padel-ground"><span>Padel Ground</span><span>01</span></a></li>
-      <li><a href="https://iustinz-hub.github.io/portofoliu/#padel-ground-1-an"><span>Padel Ground · 1 an</span><span>02</span></a></li>
-      <li><a href="https://iustinz-hub.github.io/portofoliu/#vmax"><span>VMAX Karting</span><span>03</span></a></li>
-      <li><a href="https://iustinz-hub.github.io/portofoliu/#uefantasticii"><span>UEFANTASTICII</span><span>04</span></a></li>
-      <li><a href="https://iustinz-hub.github.io/portofoliu/#bannere-adiacente"><span>Bannere adiacente</span><span>05</span></a></li>
-      <li><a href="https://iustinz-hub.github.io/portofoliu/#mihaela-bosinceanu"><span>Mihaela Bosînceanu</span><span>06</span></a></li>
-      <li><a href="https://iustinz-hub.github.io/portofoliu/#mobili-design"><span>Mobili Design</span><span>07</span></a></li>
+      <li><a href="#w-padel-ground"><span>Padel Ground</span><span>01</span></a></li>
+      <li><a href="#w-padel-ground-1-an"><span>Padel Ground · 1 an</span><span>02</span></a></li>
+      <li><a href="#w-vmax"><span>VMAX Karting</span><span>03</span></a></li>
+      <li><a href="#w-uefantasticii"><span>UEFANTASTICII</span><span>04</span></a></li>
+      <li><a href="#w-bannere-adiacente"><span>Bannere adiacente</span><span>05</span></a></li>
+      <li><a href="#w-mihaela-bosinceanu"><span>Mihaela Bosînceanu</span><span>06</span></a></li>
+      <li><a href="#w-mobili-design"><span>Mobili Design</span><span>07</span></a></li>
     
     </ol>
   </aside>
@@ -120,10 +116,51 @@
 <section class="about" id="despre" aria-labelledby="about-label">
   <div class="about-inner">
     <p class="about-label" id="about-label"><i></i>Despre noi</p>
-    <p class="about-text" data-words>offpixel este studioul de design al lui Iustin Cioban. Construim identități vizuale, merch, campanii și site-uri pentru branduri care vor să fie recunoscute dintr-o privire: pe ecran, pe stradă și pe haine.</p>
+    <p class="about-text" data-words>offpixel este studioul lui Iustin Cioban. Facem identitate vizuală, merch, campanii și webdesign pentru branduri care vor să fie ținute minte.</p>
   </div>
 </section>
 
-<script src="app.js?v=2a2d1854"></script>
+<section class="work" id="proiecte" aria-labelledby="work-title">
+  <div class="work-card">
+    <h2 class="work-title" id="work-title">Proiecte<sup>(07)</sup></h2>
+    <div class="work-body">
+      <div class="work-index" aria-hidden="true">
+        <div class="wi-num"><span class="wi-roll"><span>01.</span><span>02.</span><span>03.</span><span>04.</span><span>05.</span><span>06.</span><span>07.</span></span></div>
+        <ol class="wi-list"><li class="on">Padel Ground</li><li>Padel Ground · 1 an</li><li>VMAX Karting</li><li>UEFANTASTICII</li><li>Bannere adiacente</li><li>Mihaela Bosînceanu</li><li>Mobili Design</li></ol>
+      </div>
+      <article class="work-item" id="w-padel-ground" data-n="0">
+        <a class="wk-img" href="https://iustinz-hub.github.io/portofoliu/#padel-ground"><img src="img/work/padel-ground.webp" width="1920" height="1200" loading="lazy" alt="Merch Padel Ground: tricou cu „Lazy Mexicano Saturday”"></a>
+        <div class="wk-meta"><h3><a href="https://iustinz-hub.github.io/portofoliu/#padel-ground">Padel Ground</a></h3><p>Direcție vizuală, merch și evenimente</p></div>
+      </article>
+      <article class="work-item" id="w-padel-ground-1-an" data-n="1">
+        <a class="wk-img" href="https://iustinz-hub.github.io/portofoliu/#padel-ground-1-an"><img src="img/work/padel-ground-1-an.webp" width="1920" height="1200" loading="lazy" alt="Tricourile pentru aniversarea de 1 an Padel Ground"></a>
+        <div class="wk-meta"><h3><a href="https://iustinz-hub.github.io/portofoliu/#padel-ground-1-an">Padel Ground · 1 an</a></h3><p>Key visual și campanie pentru 1 an aniversar</p></div>
+      </article>
+      <article class="work-item" id="w-vmax" data-n="2">
+        <a class="wk-img" href="https://iustinz-hub.github.io/portofoliu/#vmax"><img src="img/work/vmax.webp" width="1920" height="1200" loading="lazy" alt="Ecranul din locație pentru campania de Crăciun VMAX Karting"></a>
+        <div class="wk-meta"><h3><a href="https://iustinz-hub.github.io/portofoliu/#vmax">VMAX Karting</a></h3><p>Campanie de Crăciun</p></div>
+      </article>
+      <article class="work-item" id="w-uefantasticii" data-n="3">
+        <a class="wk-img" href="https://iustinz-hub.github.io/portofoliu/#uefantasticii"><img src="img/work/uefantasticii.webp" width="1920" height="1200" loading="lazy" alt="Afișe pentru evenimentul UEFANTASTICII"></a>
+        <div class="wk-meta"><h3><a href="https://iustinz-hub.github.io/portofoliu/#uefantasticii">UEFANTASTICII</a></h3><p>Identitate vizuală și campanie eveniment</p></div>
+      </article>
+      <article class="work-item" id="w-bannere-adiacente" data-n="4">
+        <a class="wk-img" href="https://iustinz-hub.github.io/portofoliu/#bannere-adiacente"><img src="img/work/bannere-adiacente.webp" width="1920" height="1200" loading="lazy" alt="Bannere social media pentru 5 clienți"></a>
+        <div class="wk-meta"><h3><a href="https://iustinz-hub.github.io/portofoliu/#bannere-adiacente">Bannere adiacente</a></h3><p>Reclame social media pentru 5 clienți</p></div>
+      </article>
+      <article class="work-item" id="w-mihaela-bosinceanu" data-n="5">
+        <a class="wk-img" href="https://iustinz-hub.github.io/portofoliu/#mihaela-bosinceanu"><img src="img/work/mihaela-bosinceanu.webp" width="1920" height="1200" loading="lazy" alt="Identitatea vizuală Mihaela Bosînceanu"></a>
+        <div class="wk-meta"><h3><a href="https://iustinz-hub.github.io/portofoliu/#mihaela-bosinceanu">Mihaela Bosînceanu</a></h3><p>Identitate vizuală și web design pentru un cabinet de nutriție online</p></div>
+      </article>
+      <article class="work-item" id="w-mobili-design" data-n="6">
+        <a class="wk-img" href="https://iustinz-hub.github.io/portofoliu/#mobili-design"><img src="img/work/mobili-design.webp" width="1920" height="1200" loading="lazy" alt="Site și Instagram pentru Mobili Design"></a>
+        <div class="wk-meta"><h3><a href="https://iustinz-hub.github.io/portofoliu/#mobili-design">Mobili Design</a></h3><p>Identitate vizuală și web design pentru mobilă la comandă</p></div>
+      </article>
+    </div>
+    <a class="work-more" href="https://iustinz-hub.github.io/portofoliu/">Vezi toate proiectele în detaliu</a>
+  </div>
+</section>
+
+<script src="app.js?v=1b080c8e"></script>
 </body>
 </html>

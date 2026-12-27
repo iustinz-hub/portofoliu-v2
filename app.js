@@ -43,6 +43,24 @@
     update();
   }
 
+  // projects: the item crossing the middle of the screen is the active one (number rolls, list lights up)
+  const items = [...document.querySelectorAll('.work-item')];
+  const roll = document.querySelector('.wi-roll');
+  const lis = [...document.querySelectorAll('.wi-list li')];
+  if (items.length && 'IntersectionObserver' in window) {
+    const setActive = n => {
+      items.forEach((it, i) => it.classList.toggle('on', i === n));
+      lis.forEach((li, i) => li.classList.toggle('on', i === n));
+      if (roll) roll.style.setProperty('--n', n);
+    };
+    const mid = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) setActive(+e.target.dataset.n); }),
+      { rootMargin: '-50% 0px -50% 0px' });
+    items.forEach(it => mid.observe(it));
+    const seen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('seen'); seen.unobserve(e.target); } }),
+      { rootMargin: '0px 0px -12% 0px' });
+    items.forEach(it => seen.observe(it));
+  } else items.forEach(it => it.classList.add('on', 'seen'));
+
   // intro: wordmark rises (to 1.3 s), orange sweeps up (1.35-2.2 s), short hold, then it lifts
   const intro = document.getElementById('intro');
   const start = () => document.body.classList.add('go');
@@ -56,7 +74,7 @@
       setTimeout(start, 300);
       setTimeout(() => intro.classList.add('gone'), 1000);
     };
-    const imgs = [...document.querySelectorAll('.bg, .person')];
+    const imgs = [...document.querySelectorAll('.bg')];
     const ready = Promise.all(imgs.map(img => new Promise(r => (img.complete ? r() : (img.onload = img.onerror = r)))));
     Promise.all([ready, new Promise(r => setTimeout(r, 2550))]).then(finish);
     setTimeout(finish, 4500);
