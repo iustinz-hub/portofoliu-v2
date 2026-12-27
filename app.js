@@ -15,6 +15,34 @@
   });
   document.querySelectorAll('.projects li').forEach((li, i) => li.style.setProperty('--i', i));
 
+  // about: split into words, light them up with scroll progress through the section
+  const about = document.querySelector('.about');
+  const textEl = document.querySelector('[data-words]');
+  if (about && textEl) {
+    const words = textEl.textContent.trim().split(/\s+/);
+    textEl.textContent = '';
+    const spans = words.map((w, i) => {
+      const s = document.createElement('span');
+      s.className = 'w' + (w === 'offpixel' ? ' brandw' : '');
+      s.textContent = w;
+      textEl.appendChild(s);
+      if (i < words.length - 1) textEl.appendChild(document.createTextNode(' '));
+      return s;
+    });
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const r = about.getBoundingClientRect();
+      const total = about.offsetHeight - innerHeight;          // sticky travel
+      const p = Math.min(1, Math.max(0, (-r.top + innerHeight * 0.35) / (total + innerHeight * 0.1)));
+      const n = Math.round(p * spans.length);
+      spans.forEach((s, i) => s.classList.toggle('on', i < n));
+    };
+    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    addEventListener('resize', update);
+    update();
+  }
+
   // intro: wordmark rises (to 1.3 s), orange sweeps up (1.35-2.2 s), short hold, then it lifts
   const intro = document.getElementById('intro');
   const start = () => document.body.classList.add('go');

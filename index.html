@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>offpixel · studio de design fondat de Iustin Cioban</title>
+<title>offpixel · Iustin Cioban</title>
 <meta name="description" content="offpixel, studio by Iustin Cioban: identitate vizuală, merch design, campanii și webdesign.">
 <meta property="og:title" content="offpixel · studio by Iustin Cioban">
 <meta property="og:description" content="Identitate vizuală, merch design, campanii și webdesign.">
@@ -16,7 +16,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@300..800&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="img/person.webp">
 <link rel="preload" as="image" href="img/bg.webp">
-<link rel="stylesheet" href="style.css?v=b9c029e9">
+<link rel="stylesheet" href="style.css?v=41602684">
 <script>
   // skip the intro for people who ask for less motion
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('no-intro');
@@ -52,10 +52,9 @@
 </div>
 
 <header class="nav">
-  <a class="logo" href="#" aria-label="offpixel by Iustin Cioban, început">
+  <a class="logo" href="#" aria-label="offpixel, început">
     <svg class="logo-mark"><use href="#mark"/></svg>
     <svg class="logo-word" viewBox="0 0 816.1 203.001"><use href="#wordmark"/></svg>
-    <span class="logo-by">by Iustin Cioban</span>
   </a>
   <nav class="links" aria-label="Meniu">
     <a href="#proiecte">Proiecte</a>
@@ -69,7 +68,7 @@
         <button class="cp-row copy" type="button" data-email="ciobaniustin@gmail.com"><span class="cp-k">Email</span><span class="cp-v">ciobaniustin@gmail.com</span><span class="cp-a copy-label">Copiază</span></button>
       </div>
     </div>
-    <a class="btn btn-dark" href="mailto:ciobaniustin@gmail.com?subject=Proiect%20nou%20pentru%20offpixel"><i></i>Scrie-mi</a>
+    <button class="btn btn-dark copy" type="button" data-email="ciobaniustin@gmail.com" aria-live="polite"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span class="copy-label">ciobaniustin@gmail.com</span></button>
   </div>
   <button class="burger" id="burger" aria-label="Deschide meniul" aria-expanded="false" aria-controls="menu">
     <span></span><span></span>
@@ -78,8 +77,8 @@
     <a href="#proiecte">Proiecte</a>
     <a href="#despre">Despre noi</a>
     <a href="tel:+40743092814">Sună: 0743 092 814</a>
-    <button class="menu-copy copy" type="button" data-email="ciobaniustin@gmail.com"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span class="copy-label">Copiază emailul</span></button>
-    <a class="btn btn-dark" href="mailto:ciobaniustin@gmail.com?subject=Proiect%20nou%20pentru%20offpixel"><i></i>Scrie-mi</a>
+    <button class="menu-copy copy" type="button" data-email="ciobaniustin@gmail.com"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span class="copy-label">Copiază emailul: ciobaniustin@gmail.com</span></button>
+
   </div>
 </header>
 
@@ -88,18 +87,19 @@
     <div class="photo">
       <img class="bg" src="img/bg.webp" width="2560" height="1440" alt="">
       <div class="figure">
-        <img class="person" src="img/person.webp" width="1197" height="2200" alt="Iustin Cioban, cu brațele încrucișate">
+        <img class="person" src="img/person.webp" width="996" height="2200" alt="Iustin Cioban, din profil">
       </div>
       <div class="figure figure-trail">
-        <img class="person-trail" src="img/person-trail.webp" width="1915" height="2200" alt="">
+        <img class="person-trail" src="img/person-trail.webp" width="1892" height="2200" alt="">
       </div>
     </div>
+    <p class="nametag"><i></i><span><b>Iustin Cioban</b>Fondator &amp; graphic designer</span></p>
     <div class="hero-bottom">
       <h1 class="brand">
         <span class="sr">offpixel</span>
         <svg class="brand-word" viewBox="0 0 816.1 203.001" aria-hidden="true" data-letters></svg>
       </h1>
-      <p class="studio">Studio de design fondat de Iustin Cioban</p>
+      <p class="studio">Identitate vizuală, merch design, campanii și webdesign.</p>
     </div>
   </div>
   <aside class="projects" id="proiecte" aria-label="Proiecte">
@@ -117,6 +117,13 @@
   </aside>
 </section>
 
-<script src="app.js"></script>
+<section class="about" id="despre" aria-labelledby="about-label">
+  <div class="about-inner">
+    <p class="about-label" id="about-label"><i></i>Despre noi</p>
+    <p class="about-text" data-words>offpixel este studioul de design al lui Iustin Cioban. Construim identități vizuale, merch, campanii și site-uri pentru branduri care vor să fie recunoscute dintr-o privire: pe ecran, pe stradă și pe haine.</p>
+  </div>
+</section>
+
+<script src="app.js?v=41602684"></script>
 </body>
 </html>
