@@ -13,7 +13,6 @@
       svg.appendChild(c);
     });
   });
-  document.querySelectorAll('.projects li').forEach((li, i) => li.style.setProperty('--i', i));
 
   // about: split into words, light them up with scroll progress through the section
   const about = document.querySelector('.about');
