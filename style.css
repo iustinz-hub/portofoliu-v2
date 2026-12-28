@@ -45,7 +45,7 @@ button { font: inherit; color: inherit; }
 .go .nav > * { animation: down .8s var(--ease) both; }
 .go .nav > :nth-child(2) { animation-delay: .08s; }
 .go .nav > :nth-child(3) { animation-delay: .16s; }
-.go .bg { animation: zoomout 2.2s var(--ease) both; }
+.go .photo { animation: zoomout 2.2s var(--ease) both; }
 .go .headline .ln > span { animation: line-up 1s var(--ease) both; }
 .go .hsub { animation: up .8s var(--ease) .45s both; }
 @keyframes line-up { from { transform: translateY(105%); } to { transform: none; } }
@@ -109,9 +109,16 @@ button { font: inherit; color: inherit; }
 }
 .photo { position: absolute; inset: 0; }
 .bg { position: absolute; inset: 0; background: #050505 center / cover no-repeat; }
-[data-hero="a"] .bg { background-image: url(img/hero-a-d.webp); }
-[data-hero="b"] .bg { background-image: url(img/hero-b-d.webp); }
-[data-hero="c"] .bg { background-image: url(img/hero-c-d.webp); }
+[data-hero="h"] .bg { background-image: url(img/hero-h-d.webp); }
+[data-hero="hp"] .bg { background-image: url(img/hero-hp-d.webp); }
+/* orange offpixel ring between the background and the person (person = cut-out layer, same framing) */
+.ring-layer { position: absolute; inset: 0; width: 100%; height: 100%; fill: var(--accent); pointer-events: none; }
+.ring-layer use { transform-box: fill-box; transform-origin: 50% 50%; }
+.ring-m { display: none; }
+.person-layer { position: absolute; inset: 0; background: url(img/person-h-d.webp) center / cover no-repeat; }
+.go .ring-layer use { animation: ring-in 1.6s var(--ease) .15s both; }
+@keyframes ring-in { from { opacity: 0; transform: scale(.72) rotate(-35deg); } to { opacity: 1; transform: none; } }
+.js:not(.no-intro) body:not(.go) .ring-layer use { opacity: 0; }
 /* variant switcher, only when the link has ?hero= */
 .hero-pick { display: none; }
 .pick-hero .hero-pick {
@@ -123,7 +130,8 @@ button { font: inherit; color: inherit; }
 .hero-pick .sep { margin-left: 6px; border-left: 1px solid rgba(255,255,255,.18); }
 .hero-pick a { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; font-weight: 600; }
 .hero-pick a:hover { background: rgba(255,255,255,.12); }
-[data-hero="a"] .hero-pick a[data-h="a"], [data-hero="b"] .hero-pick a[data-h="b"], [data-hero="c"] .hero-pick a[data-h="c"],
+.hero-pick a.wide { width: auto; padding: 0 12px; border-radius: 999px; }
+[data-hero="h"] .hero-pick a[data-h="h"], [data-hero="hp"] .hero-pick a[data-h="hp"],
 [data-text="1"] .hero-pick a[data-t="1"], [data-text="2"] .hero-pick a[data-t="2"], [data-text="3"] .hero-pick a[data-t="3"] { background: var(--accent); }
 .hero::after {
   content: ""; position: absolute; inset: 0; pointer-events: none;
@@ -233,10 +241,11 @@ button { font: inherit; color: inherit; }
   .menu .btn { margin-top: 16px; justify-content: center; padding: 15px; font-size: 16px; }
 
   .hero { border-radius: 18px; min-height: 520px; }
-  [data-hero="a"] .bg { background-image: url(img/hero-a-m.webp); }
-  [data-hero="b"] .bg { background-image: url(img/hero-b-m.webp); }
-  [data-hero="c"] .bg { background-image: url(img/hero-c-m.webp); }
-  .bg { background-position: 50% 30%; }
+  [data-hero="h"] .bg { background-image: url(img/hero-h-m.webp); }
+  [data-hero="hp"] .bg { background-image: url(img/hero-hp-m.webp); }
+  .person-layer { background-image: url(img/person-h-m.webp); }
+  .ring-d { display: none; }
+  .ring-m { display: block; }
   .about { height: 170vh; }
   .about-inner { grid-template-columns: 1fr; padding: 0 24px; }
   .about-label { margin: 0 0 18px; }

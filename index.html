@@ -7,24 +7,25 @@
 <meta name="description" content="offpixel, studio by Iustin Cioban: identitate vizuală, merch design, campanii și webdesign.">
 <meta property="og:title" content="offpixel · studio by Iustin Cioban">
 <meta property="og:description" content="Identitate vizuală, merch design, campanii și webdesign.">
-<meta property="og:image" content="img/hero-a-d.webp">
+<meta property="og:image" content="img/hero-h-d.webp">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@300..800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=21c4eac4">
+<link rel="stylesheet" href="style.css?v=75d9485a">
 <script>
   // skip the intro for people who ask for less motion
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('no-intro');
   // hero variant: ?hero=a|b|c (a is the default)
   (function () {
     var h = (new URLSearchParams(location.search).get('hero') || '').toLowerCase();
+    if (h !== 'h' && h !== 'hp') h = '';
     var t = new URLSearchParams(location.search).get('t') || '';
-    document.documentElement.setAttribute('data-hero', /^[abc]$/.test(h) ? h : 'a');
+    document.documentElement.setAttribute('data-hero', h || 'h');
     document.documentElement.setAttribute('data-text', /^[123]$/.test(t) ? t : '1');
-    if (/^[abc]$/.test(h) || /^[123]$/.test(t)) document.documentElement.classList.add('pick-hero');
+    if (h || /^[123]$/.test(t)) document.documentElement.classList.add('pick-hero');
   })();
 </script>
 </head>
@@ -92,6 +93,10 @@
   <div class="hero">
     <div class="photo">
       <div class="bg" role="img" aria-label="Iustin Cioban"></div>
+      <!-- the offpixel ring, big and orange, behind him: same framing as the photo (cover = xMidYMid slice) -->
+      <svg class="ring-layer ring-d" viewBox="0 0 2800 1337" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#mark" x="1237" y="66" width="1100" height="1075"/></svg>
+      <svg class="ring-layer ring-m" viewBox="0 0 1300 2320" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#mark" x="140" y="190" width="1020" height="997"/></svg>
+      <div class="person-layer" aria-hidden="true"></div>
     </div>
     <!-- three text variants (?t=1|2|3): two words max, the services under them, no button -->
     <div class="hero-bottom hb1">
@@ -158,10 +163,10 @@
 </section>
 
 <nav class="hero-pick" aria-label="Variante de hero">
-  <span>Poză</span><a href="?hero=a" data-h="a">A</a><a href="?hero=b" data-h="b">B</a><a href="?hero=c" data-h="c">C</a>
+  <span>Fundal</span><a class="wide" href="?hero=h" data-h="h">Dâre</a><a class="wide" href="?hero=hp" data-h="hp">Simplu</a>
   <span class="sep">Text</span><a href="?t=1" data-t="1">1</a><a href="?t=2" data-t="2">2</a><a href="?t=3" data-t="3">3</a>
 </nav>
 
-<script src="app.js?v=21c4eac4"></script>
+<script src="app.js?v=75d9485a"></script>
 </body>
 </html>
