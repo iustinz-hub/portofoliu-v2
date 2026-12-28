@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@300..800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=08bcbf83">
+<link rel="stylesheet" href="style.css?v=f380365f">
 <script>
   // skip the intro for people who ask for less motion
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('no-intro');
@@ -82,14 +82,15 @@
 
 <section class="hero-wrap">
   <div class="hero">
-    <!-- only him, on black, on the right: dimmed until the pointer is on him (tap on phones) -->
+    <!-- only him, on black, on the right: black and white until he is clicked, then the original photo (orange light) -->
     <div class="photo">
       <div class="person-layer" role="img" aria-label="Iustin Cioban"></div>
+      <div class="lit-layer" aria-hidden="true"></div>
     </div>
-    <div class="pzone" aria-hidden="true"></div>
+    <button class="pzone" type="button" aria-label="Aprinde poza" aria-pressed="false"></button>
     <div class="hero-bottom">
-      <h1 class="headline"><span class="ln"><span>offpixel</span></span><span class="ln"><span>design</span></span></h1>
-      <p class="hsub"><i></i>Identitate vizuală, merch și campanii</p>
+      <h1 class="headline"><span class="ln"><span>offpixel design</span></span></h1>
+      <p class="hsub"><i></i><span>Identitate vizuală,<br> merch și campanii</span></p>
     </div>
   </div>
 </section>
@@ -142,6 +143,6 @@
   </div>
 </section>
 
-<script src="app.js?v=08bcbf83"></script>
+<script src="app.js?v=f380365f"></script>
 </body>
 </html>

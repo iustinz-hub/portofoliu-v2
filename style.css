@@ -108,19 +108,23 @@ button { font: inherit; color: inherit; }
   min-height: 560px; max-height: 1000px;
 }
 .photo { position: absolute; inset: 0; }
-/* round 10: only him on black, on the right; dim until hovered (tapped on phones), then he lights up */
-.person-layer {
-  position: absolute; inset: 0; background: url(img/person-r10-d.webp) center / cover no-repeat;
-  filter: brightness(.26) grayscale(1); transition: filter .7s var(--ease);
-}
+/* round 11: only him on black, on the right, black and white; a click lights the original photo (orange light) */
+.person-layer { position: absolute; inset: 0; background: url(img/person-r10-d.webp) center / cover no-repeat; filter: grayscale(1) brightness(.9) contrast(1.05); transition: filter .8s var(--ease); }
+.lit-layer { position: absolute; inset: 0; background: url(img/lit-r10-d.webp) center / cover no-repeat; opacity: 0; transition: opacity .8s var(--ease);
+  -webkit-mask-image: linear-gradient(90deg, transparent 46%, #000 68%); mask-image: linear-gradient(90deg, transparent 46%, #000 68%); }
 .hero.lit .person-layer { filter: none; }
-.pzone { position: absolute; z-index: 3; bottom: 0; }
-.hero-bottom { position: absolute; z-index: 2; left: clamp(24px, 3vw, 48px); bottom: clamp(26px, 3.2vw, 48px); pointer-events: none; }
-.headline { margin: 0; font-size: clamp(64px, 17vw, 340px); font-weight: 500; line-height: .86; letter-spacing: -0.04em; color: #fff; }
+.hero.lit .lit-layer { opacity: 1; }
+.pzone { position: absolute; z-index: 1; bottom: 0; padding: 0; border: 0; background: none; cursor: pointer; }
+.pzone:focus-visible { outline: 2px solid var(--accent); outline-offset: -6px; border-radius: 14px; }
+.hero-bottom {
+  position: absolute; z-index: 2; left: clamp(24px, 3vw, 48px); right: clamp(24px, 3vw, 48px); bottom: clamp(26px, 3.2vw, 48px);
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; pointer-events: none;
+}
+.headline { margin: 0; font-size: clamp(48px, 10vw, 210px); font-weight: 500; line-height: .9; letter-spacing: -0.045em; color: #fff; white-space: nowrap; }
 .headline .ln { display: block; overflow: hidden; padding: 0 .06em .22em 0; margin-bottom: -.22em; }
 .headline .ln > span { display: block; }
-.go .headline .ln + .ln > span { animation-delay: .09s; }
-.hsub { margin: clamp(22px, 2.6vw, 46px) 0 0; display: flex; align-items: center; gap: 10px; font-size: clamp(16px, 1.3vw, 21px); line-height: 1.35; color: rgba(255,255,255,.84); }
+.hsub { margin: 0 0 .3em; display: flex; align-items: flex-start; gap: 10px; font-size: clamp(15px, 1.2vw, 21px); line-height: 1.35; color: rgba(255,255,255,.86); text-align: right; white-space: nowrap; }
+.hsub i { margin-top: .48em; }
 .hsub i { width: 8px; height: 8px; background: var(--accent); border-radius: 1px; flex: none; }
 
 /* ---------- about (after nakula): small label left, short text right, words light up with scroll ---------- */
@@ -207,7 +211,7 @@ button { font: inherit; color: inherit; }
 
   .hero { border-radius: 18px; min-height: 520px; }
   .person-layer { background-image: url(img/person-r10-m.webp); }
-  .pzone { display: none; }
+  .lit-layer { background-image: url(img/lit-r10-m.webp); -webkit-mask-image: none; mask-image: none; }
   .about { height: 170vh; }
   .about-inner { grid-template-columns: 1fr; padding: 0 24px; }
   .about-label { margin: 0 0 18px; }
@@ -223,8 +227,10 @@ button { font: inherit; color: inherit; }
   .wk-meta h3 { font-size: 28px; }
   .hero::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(7,7,7,0) 45%, rgba(7,7,7,.85) 88%); }
   .hero-bottom { left: 18px; right: 18px; bottom: 22px; }
-  .headline { font-size: 27vw; }
-  .hsub { font-size: 15px; margin-top: 16px; }
+  .hero-bottom { flex-direction: column; align-items: flex-start; gap: 14px; }
+  .headline { font-size: 13.6vw; }
+  .hsub { font-size: 15px; margin: 0; text-align: left; }
+  .hsub br { display: none; }
 
 }
 

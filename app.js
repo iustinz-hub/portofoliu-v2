@@ -60,7 +60,7 @@
     items.forEach(it => seen.observe(it));
   } else items.forEach(it => it.classList.add('on', 'seen'));
 
-  // hero: he stays dim until the pointer is on him; on phones a tap switches the light
+  // hero: he is black and white; a click on him brings the original photo (colour, orange light) and back
   const hero = document.querySelector('.hero');
   const zone = document.querySelector('.pzone');
   if (hero && zone) {
@@ -74,10 +74,13 @@
       Object.assign(zone.style, { left: ox + x0 * k + 'px', width: (x1 - x0) * k + 'px', top: Math.max(0, oy + y0 * k) + 'px' });
     };
     place(); addEventListener('resize', place);
-    const fine = matchMedia('(hover: hover) and (pointer: fine)');
-    zone.addEventListener('pointerenter', () => { if (fine.matches) hero.classList.add('lit'); });
-    zone.addEventListener('pointerleave', () => { if (fine.matches) hero.classList.remove('lit'); });
-    hero.addEventListener('click', () => { if (!fine.matches) hero.classList.toggle('lit'); });
+    zone.addEventListener('click', () => {
+      const on = hero.classList.toggle('lit');
+      zone.setAttribute('aria-pressed', String(on));
+    });
+    // fetch the lit photo early so the first click is instant
+    const litUrl = (getComputedStyle(document.querySelector('.lit-layer')).backgroundImage.match(/url\(["']?([^"')]+)/) || [])[1];
+    if (litUrl) addEventListener('load', () => { new Image().src = litUrl; });
   }
 
   // intro: wordmark rises (to 1.3 s), orange sweeps up (1.35-2.2 s), short hold, then it lifts
