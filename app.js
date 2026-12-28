@@ -60,12 +60,25 @@
     items.forEach(it => seen.observe(it));
   } else items.forEach(it => it.classList.add('on', 'seen'));
 
-  // variant pill: keep the other choice when switching photo or text
-  document.querySelectorAll('.hero-pick a').forEach(a => {
-    const q = new URLSearchParams(location.search);
-    if (a.dataset.h) q.set('hero', a.dataset.h); else q.set('t', a.dataset.t);
-    a.href = '?' + q.toString();
-  });
+  // hero: he stays dim until the pointer is on him; on phones a tap switches the light
+  const hero = document.querySelector('.hero');
+  const zone = document.querySelector('.pzone');
+  if (hero && zone) {
+    // where he stands inside each image (px of the 2800x1337 / 1300x2320 canvas, background-size: cover)
+    const box = { d: [2800, 1337, 1803, 2444, 91], m: [1300, 2320, 214, 1252, 147] };
+    const mq = matchMedia('(max-width: 600px)');
+    const place = () => {
+      const [cw, ch, x0, x1, y0] = box[mq.matches ? 'm' : 'd'];
+      const W = hero.clientWidth, H = hero.clientHeight, k = Math.max(W / cw, H / ch);
+      const ox = (W - cw * k) / 2, oy = (H - ch * k) / 2;
+      Object.assign(zone.style, { left: ox + x0 * k + 'px', width: (x1 - x0) * k + 'px', top: Math.max(0, oy + y0 * k) + 'px' });
+    };
+    place(); addEventListener('resize', place);
+    const fine = matchMedia('(hover: hover) and (pointer: fine)');
+    zone.addEventListener('pointerenter', () => { if (fine.matches) hero.classList.add('lit'); });
+    zone.addEventListener('pointerleave', () => { if (fine.matches) hero.classList.remove('lit'); });
+    hero.addEventListener('click', () => { if (!fine.matches) hero.classList.toggle('lit'); });
+  }
 
   // intro: wordmark rises (to 1.3 s), orange sweeps up (1.35-2.2 s), short hold, then it lifts
   const intro = document.getElementById('intro');
@@ -81,7 +94,7 @@
       setTimeout(() => intro.classList.add('gone'), 1000);
     };
     // the hero photo is a CSS background: wait for that file before the intro lifts
-    const bgEl = document.querySelector('.bg');
+    const bgEl = document.querySelector('.person-layer');
     const url = bgEl && (getComputedStyle(bgEl).backgroundImage.match(/url\(["']?([^"')]+)/) || [])[1];
     const ready = new Promise(r => { if (!url) return r(); const im = new Image(); im.onload = im.onerror = r; im.src = url; });
     Promise.all([ready, new Promise(r => setTimeout(r, 2550))]).then(finish);
