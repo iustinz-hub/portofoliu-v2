@@ -1,0 +1,103 @@
+/* direction 4: full black, from the user's Figma frames 2811 (start) and 2808 (after scrolling).
+   Sizes follow the 1920 px frame, written in vw so the composition keeps its proportions. */
+:root[data-dir="4"] { --bg: #020101; --ink: #fff; --soft: rgba(255,255,255,.08); --mute: rgba(255,255,255,.55); --orange: #ff7722; }
+[data-dir="4"] body { background: var(--bg); color: #fff; }
+
+/* nav sits on the photo and scrolls away; the little orange pixel stays (frame 2808) */
+[data-dir="4"] .nav { position: absolute; top: 0; left: 0; right: 0; }
+[data-dir="4"] .links a { color: rgba(255,255,255,.72); }
+[data-dir="4"] .links a:hover { color: #fff; }
+[data-dir="4"] .btn-light { color: #fff; }
+[data-dir="4"] .btn-light:hover, [data-dir="4"] .btn-light[aria-expanded="true"] { background: rgba(255,255,255,.16); }
+[data-dir="4"] .btn-dark { background: #fff; color: #0e0e0d; }
+[data-dir="4"] .contact-pop, [data-dir="4"] .menu { color: #0e0e0d; }
+[data-dir="4"] .cp-row:hover { background: #f1efe9; }
+[data-dir="4"] .cp-k { color: #8a867f; }
+[data-dir="4"] .intro-orange .intro-word { fill: #0e0e0d; }
+[data-dir="4"] .work-card { box-shadow: inset 0 0 0 1px rgba(255,255,255,.06); }
+.hero-pick a.on { background: var(--accent); }
+
+/* ---------- the pinned hero ---------- */
+.h4 {
+  position: relative; height: 320vh;
+  /* photo, start: frame 2811 (x 808, y -80, w 1189 of 1920) */
+  --px: 42.1vw; --py: -4.2vw; --pw: 61.9vw;
+  /* photo, end: frame 2808 (x 397, y -1142, w 2151) */
+  --dx: -21.4vw; --dy: -55.3vw; --ds: .809;
+  --e1: 0; --e2: 0;
+}
+.h4-stick { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: #020101; }
+
+.h4-blob {
+  position: absolute; left: -50.8vw; top: 37vw; width: 99.2vw; height: auto; pointer-events: none;
+  transform: translateY(calc(var(--e1) * -7vw)) rotate(calc(-75.24deg + var(--e1) * 14deg));
+}
+.h4-photo {
+  position: absolute; left: var(--px); top: var(--py); width: var(--pw); transform-origin: 0 0;
+  transform: translate(calc(var(--e1) * var(--dx)), calc(var(--e1) * var(--dy))) scale(calc(1 + var(--e1) * var(--ds)));
+  will-change: transform;
+}
+.h4-photo img { display: block; width: 100%; height: auto; }
+
+.h4-big {
+  position: absolute; left: 18.75vw; top: 15.5vw; width: 40vw;
+  opacity: calc(1 - var(--e1) * 1.9); transform: translateY(calc(var(--e1) * -5vw));
+}
+.h4-title { margin: 0; font-size: clamp(44px, 5.21vw, 120px); font-weight: 800; line-height: 1.1; letter-spacing: -0.01em; }
+.h4-title .l { display: block; overflow: hidden; padding-bottom: .06em; margin-bottom: -.06em; }
+.h4-title .l > span { display: block; }
+.h4-name { margin: 5.4vw 0 0; font-size: clamp(14px, 1.04vw, 22px); font-weight: 800; letter-spacing: -0.01em; }
+
+.h4-bar { position: absolute; left: 10.2vw; top: 6.16vw; width: 3.15vw; height: 1.14vw; background: var(--orange); opacity: clamp(0, calc(var(--e1) * 2.4 - 1.2), 1); }
+.h4-small {
+  position: absolute; left: 8.96vw; top: 15.4vw; margin: 0; max-width: 84vw;
+  font-size: clamp(22px, 2.08vw, 46px); font-weight: 800; line-height: 1.2; letter-spacing: -0.01em;
+  opacity: clamp(0, calc(var(--e1) * 2.4 - 1.2), 1); transform: translateY(calc((1 - var(--e1)) * 3vw));
+}
+
+.h4-cards { position: absolute; left: 8.96vw; top: 20vw; display: flex; gap: 2.08vw; }
+.h4-card {
+  position: relative; flex: none; width: max(300px, 24.1vw); box-sizing: border-box; overflow: hidden;
+  padding: max(28px, 2.08vw) max(26px, 1.97vw);
+  border: 2px solid var(--orange); border-radius: 8.5px; box-shadow: 0 4px 13.9px rgba(20,20,20,.6);
+  background:
+    linear-gradient(129.6deg, #0a0a0a 2.7%, #1a1a1a 45.8%, #0a0a0a 97.1%);
+  will-change: transform;
+}
+.h4-card::after { content: ""; position: absolute; inset: 0; background: url(../img/d4-grain.webp) center / 340px; mix-blend-mode: multiply; opacity: .5; pointer-events: none; }
+.h4-ic { position: relative; width: max(40px, 2.6vw); height: max(40px, 2.6vw); margin-bottom: max(28px, 2.08vw); }
+.h4-ic img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.h4-ic-idea img { width: auto; height: auto; }
+.h4-card h2 { position: relative; margin: 0 0 12px; font-size: max(20px, 1.4vw); font-weight: 600; line-height: 1.2; letter-spacing: 0; }
+/* 30 % white in the design is under 4.5:1 on this card, so the body text is a little lighter */
+.h4-card p { position: relative; margin: 0; font-size: max(14px, .83vw); line-height: 1.4; color: rgba(255,255,255,.62); }
+
+/* entrance after the intro */
+.js:not(.no-intro) body:not(.go) .h4-title .l > span { transform: translateY(105%); }
+.js:not(.no-intro) body:not(.go) .h4-name, .js:not(.no-intro) body:not(.go) .h4-photo img { opacity: 0; }
+.go .h4-title .l > span { animation: line-up 1s var(--ease) both; }
+.go .h4-title .l:nth-child(2) > span { animation-delay: .07s; }
+.go .h4-title .l:nth-child(3) > span { animation-delay: .14s; }
+.go .h4-title .l:nth-child(4) > span { animation-delay: .21s; }
+.go .h4-name { animation: up .8s var(--ease) .45s both; }
+.go .h4-photo img { animation: d4-in 1.8s var(--ease) both; }
+@keyframes d4-in { from { opacity: 0; transform: scale(1.06); } to { opacity: 1; transform: none; } }
+
+@media (max-width: 700px) {
+  .h4 { height: 280vh; --px: -8vw; --py: 7vh; --pw: 125vw; --dx: -40vw; --dy: -100vw; --ds: .6; }
+  .h4-blob { left: -95vw; top: 60vh; width: 170vw; }
+  .h4-big { left: 6vw; right: 6vw; top: auto; bottom: 11vh; width: auto; }
+  .h4-title { font-size: 11.4vw; }
+  .h4-name { margin-top: 18px; font-size: 14px; }
+  .h4-bar { left: 6vw; top: 9vh; width: 34px; height: 12px; }
+  .h4-small { left: 6vw; right: 6vw; top: 14vh; font-size: 6.4vw; }
+  .h4-cards { left: 6vw; top: auto; bottom: 8vh; gap: 4vw; }
+  .h4-card { width: 80vw; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .h4 { height: auto; }
+  .h4-stick { position: relative; height: auto; min-height: 100vh; padding-bottom: 8vw; }
+  .h4-cards { position: relative; left: auto; top: auto; margin: 52vw 8.96vw 0; flex-wrap: wrap; }
+  .h4-small, .h4-bar { display: none; }
+}

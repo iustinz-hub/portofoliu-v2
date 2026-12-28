@@ -63,7 +63,7 @@
   // hero directions (?d=1|2|3): the page measures where he stands and places the type around him
   const hero = document.querySelector('.hero');
   const dir = root.getAttribute('data-dir') || '1';
-  document.querySelectorAll('.hero-pick a').forEach(a => { const q = new URLSearchParams(location.search); q.set('d', a.dataset.d); a.href = '?' + q; });
+  document.querySelectorAll('.hero-pick a[data-d]').forEach(a => { const q = new URLSearchParams(location.search); q.set('d', a.dataset.d); a.href = '?' + q; });
   if (hero) {
     const svg = hero.querySelector('.word');
     const tAll = svg.querySelector('.w-all'), tOff = svg.querySelector('.w-off'), tPix = svg.querySelector('.w-pix'), dot = svg.querySelector('.w-dot');
