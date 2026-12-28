@@ -14,10 +14,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@300..800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=f380365f">
+<link rel="stylesheet" href="style.css?v=7e3ca852">
 <script>
   // skip the intro for people who ask for less motion
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('no-intro');
+  // hero direction while choosing: ?d=1|2|3 (1 is the default)
+  (function () {
+    var d = new URLSearchParams(location.search).get('d');
+    document.documentElement.setAttribute('data-dir', /^[123]$/.test(d) ? d : '1');
+  })();
 </script>
 </head>
 <body>
@@ -82,15 +87,18 @@
 
 <section class="hero-wrap">
   <div class="hero">
-    <!-- only him, on black, on the right: black and white until he is clicked, then the original photo (orange light) -->
+    <!-- three directions (?d=1|2|3). 1: the word behind him, his own orange light; 2: pixels knocked off the grid, a hover puts them back; 3: poster, him in black and white on orange, between "off" and "pixel" -->
+    <h1 class="sr-only">offpixel, studioul lui Iustin Cioban</h1>
     <div class="photo">
-      <div class="person-layer" role="img" aria-label="Iustin Cioban"></div>
-      <div class="lit-layer" aria-hidden="true"></div>
+      <div class="lit-layer" role="img" aria-label="Iustin Cioban"></div>
+      <svg class="word" aria-hidden="true"><text class="w-all">offpixel</text><text class="w-off">off</text><text class="w-pix">pixel</text><rect class="w-dot"/></svg>
+      <div class="person-layer" aria-hidden="true"></div>
+      <div class="tiles" aria-hidden="true"></div>
+      <img class="tight" src="img/tight-person.webp" width="1100" height="2198" alt="" aria-hidden="true">
     </div>
-    <button class="pzone" type="button" aria-label="Aprinde poza" aria-pressed="false"></button>
-    <div class="hero-bottom">
-      <h1 class="headline"><span class="ln"><span>offpixel design</span></span></h1>
-      <p class="hsub"><i></i><span>Identitate vizuală,<br> merch și campanii</span></p>
+    <div class="hero-meta">
+      <p class="hm-l"><i></i>Identitate vizuală, merch și campanii</p>
+      <p class="hm-r">Iustin Cioban</p>
     </div>
   </div>
 </section>
@@ -143,6 +151,10 @@
   </div>
 </section>
 
-<script src="app.js?v=f380365f"></script>
+<nav class="hero-pick" aria-label="Direcții de hero">
+  <span>Direcția</span><a href="?d=1" data-d="1">1</a><a href="?d=2" data-d="2">2</a><a href="?d=3" data-d="3">3</a>
+</nav>
+
+<script src="app.js?v=7e3ca852"></script>
 </body>
 </html>
