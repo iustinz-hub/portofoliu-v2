@@ -14,15 +14,17 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@300..800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=fb94ab1d">
+<link rel="stylesheet" href="style.css?v=21c4eac4">
 <script>
   // skip the intro for people who ask for less motion
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('no-intro');
   // hero variant: ?hero=a|b|c (a is the default)
   (function () {
     var h = (new URLSearchParams(location.search).get('hero') || '').toLowerCase();
+    var t = new URLSearchParams(location.search).get('t') || '';
     document.documentElement.setAttribute('data-hero', /^[abc]$/.test(h) ? h : 'a');
-    if (/^[abc]$/.test(h)) document.documentElement.classList.add('pick-hero');
+    document.documentElement.setAttribute('data-text', /^[123]$/.test(t) ? t : '1');
+    if (/^[abc]$/.test(h) || /^[123]$/.test(t)) document.documentElement.classList.add('pick-hero');
   })();
 </script>
 </head>
@@ -91,16 +93,18 @@
     <div class="photo">
       <div class="bg" role="img" aria-label="Iustin Cioban"></div>
     </div>
-    <div class="hero-bottom">
-      <h1 class="headline" aria-label="Design care nu trece neobservat.">
-        <span class="ln"><span>Design care</span></span>
-        <span class="ln acc"><span>nu trece</span></span>
-        <span class="ln"><span>neobservat.</span></span>
-      </h1>
-      <div class="hero-cta">
-        <p><b>Iustin Cioban</b>Identitate vizuală, merch design, campanii și webdesign.</p>
-        <a class="btn-cta" href="#proiecte">Vezi proiectele<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
-      </div>
+    <!-- three text variants (?t=1|2|3): two words max, the services under them, no button -->
+    <div class="hero-bottom hb1">
+      <h1 class="headline"><span class="ln"><span>Iustin Cioban</span></span></h1>
+      <p class="hsub"><i></i>Identitate vizuală, merch și campanii</p>
+    </div>
+    <div class="hero-bottom hb2" aria-hidden="true">
+      <p class="headline"><span class="ln"><span>offpixel <em>studio</em></span></span></p>
+      <p class="hsub">Identitate vizuală,<br>merch și campanii</p>
+    </div>
+    <div class="hero-bottom hb3" aria-hidden="true">
+      <p class="headline"><span class="ln"><span>Design vizibil<em>.</em></span></span></p>
+      <ul class="hsub hlist"><li>Identitate vizuală</li><li>Merch</li><li>Campanii</li></ul>
     </div>
   </div>
 </section>
@@ -154,9 +158,10 @@
 </section>
 
 <nav class="hero-pick" aria-label="Variante de hero">
-  <span>Hero</span><a href="?hero=a" data-h="a">A</a><a href="?hero=b" data-h="b">B</a><a href="?hero=c" data-h="c">C</a>
+  <span>Poză</span><a href="?hero=a" data-h="a">A</a><a href="?hero=b" data-h="b">B</a><a href="?hero=c" data-h="c">C</a>
+  <span class="sep">Text</span><a href="?t=1" data-t="1">1</a><a href="?t=2" data-t="2">2</a><a href="?t=3" data-t="3">3</a>
 </nav>
 
-<script src="app.js?v=fb94ab1d"></script>
+<script src="app.js?v=21c4eac4"></script>
 </body>
 </html>

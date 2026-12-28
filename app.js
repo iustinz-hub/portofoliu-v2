@@ -60,6 +60,13 @@
     items.forEach(it => seen.observe(it));
   } else items.forEach(it => it.classList.add('on', 'seen'));
 
+  // variant pill: keep the other choice when switching photo or text
+  document.querySelectorAll('.hero-pick a').forEach(a => {
+    const q = new URLSearchParams(location.search);
+    if (a.dataset.h) q.set('hero', a.dataset.h); else q.set('t', a.dataset.t);
+    a.href = '?' + q.toString();
+  });
+
   // intro: wordmark rises (to 1.3 s), orange sweeps up (1.35-2.2 s), short hold, then it lifts
   const intro = document.getElementById('intro');
   const start = () => document.body.classList.add('go');
